@@ -6,6 +6,8 @@ export interface IUser extends Document {
   password: string;
   name: string;
   confirmed: boolean;
+
+  checkPassword: (candidatePassword: string) => Promise<boolean>;
 }
 
 const userSchema: Schema = new Schema({
