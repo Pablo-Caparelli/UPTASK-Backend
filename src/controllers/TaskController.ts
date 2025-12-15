@@ -47,10 +47,12 @@ export class TaskController {
       //   const error = new Error("Acción no válida");
       //   return res.status(400).json({ error: error.message });
       // }
-      const task = await Task.findById(req.task.id).populate({
-        path: "completedBy.user",
-        select: "id name email",
-      });
+      const task = await Task.findById(req.task.id)
+        .populate({ path: "completedBy.user", select: "id name email" })
+        .populate({
+          path: "notes",
+          populate: { path: "createdBy", select: "id name email" },
+        });
       return res.json(task);
     } catch (error) {
       return res.status(500).json({ error: "Hubo un error" });

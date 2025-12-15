@@ -2,7 +2,6 @@ import { CorsOptions } from "cors";
 
 export const corsConfig: CorsOptions = {
   origin: function (origin, callback) {
-    console.log("🛰️ Petición desde:", origin);
     const whiteList = [process.env.FRONTEND_URL, "http://localhost:5173"];
 
     if (process.argv[2] === "--api") {

@@ -57,7 +57,7 @@ Token genera valor de 6 digitos:
 Math.floor(100000 + Math.random() \* 900000)
 
 mailtrap (no envía mails reales)
-Resend (envía mails reales)
+Resend.COM (envía mails reales)
 npm i nodemailer
 npm i -D @types/nodemailer
 
