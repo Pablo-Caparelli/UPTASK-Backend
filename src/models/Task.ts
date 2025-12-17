@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document, Types } from "mongoose";
+import Note from "./Note";
 
 //el estado de cada tarea
 //5 estados diferentes:
@@ -70,6 +71,13 @@ export const TaskSchema: Schema = new Schema(
   },
   { timestamps: true }
 );
+
+//Middleware
+TaskSchema.pre("deleteOne", { document: true }, async function () {
+  const taskId = this._id;
+  if (!taskId) return;
+  await Note.deleteMany({ task: taskId });
+});
 
 //para conectar ambos
 const Task = mongoose.model<ITask>("Task", TaskSchema);
