@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import Project from "../models/Project";
+import Task from "../models/Task";
 
 export class ProjectController {
   static createProject = async (req: Request, res: Response) => {
@@ -78,6 +79,10 @@ export class ProjectController {
 
   static deleteProject = async (req: Request, res: Response) => {
     try {
+      // await req.project.deleteOne();
+      // return res.send("Proyecto Eliminado");
+      const tasks = await Task.find({ project: req.project._id });
+      await Promise.all(tasks.map((task) => task.deleteOne()));
       await req.project.deleteOne();
       return res.send("Proyecto Eliminado");
     } catch (error) {
